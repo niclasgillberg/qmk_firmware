@@ -127,8 +127,10 @@ Open `users/nix/viewer/index.html` in a browser. The viewer uses a dark theme. S
 The repository ignores the generated `index.html`. Generate it after a fresh checkout, or refresh it after editing `users/nix/keymap.h`:
 
 ```sh
-python3 users/nix/viewer/generate.py
+just -f users/nix/justfile viewer
 ```
+
+From `users/nix`, `just viewer` is enough. Without `just`, run `python3 users/nix/viewer/generate.py`.
 
 The viewer works offline, needs no server, and does not access your keyboard or detect your computer's layout or XKB configuration. It displays one selected layer above Base, not combinations of simultaneously held layers. Unknown keycodes are shown verbatim. The generator supports the current RGB conditional and labels F22–F24 according to the documented Linux mapping; unsupported preprocessor conditions fail explicitly rather than guessing. It does not evaluate arbitrary C or resolve arbitrary keycodes from other files.
 

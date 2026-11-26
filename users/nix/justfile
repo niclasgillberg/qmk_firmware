@@ -1,0 +1,5 @@
+# Run from anywhere in the repository: just -f users/nix/justfile <recipe>
+
+# Generate the offline keymap viewer from keymap.h
+viewer:
+    python3 {{justfile_directory()}}/viewer/generate.py
